@@ -53,4 +53,4 @@ Server-action IDs are hashed deployment artifacts. The client ships known IDs an
 ## Distribution
 
 - HACS-compatible layout (`custom_components/stern_insider`, `hacs.json`, README)
-- Intended GitHub home: `https://github.com/bdeakin/stern-insider-ha`
+- Intended GitHub home: `https://github.com/bdeakin/ha-stern-insider`
