@@ -31,6 +31,7 @@ _CHUNK_PATH_RE = re.compile(r'/_next/static/chunks/[^"\']+\.js')
 _ACTION_RE = re.compile(
     r'createServerReference\)\("([0-9a-f]+)"[^)]*"?(getLeaderboard(?:SuiteScores)?|getGameInfo)"?\)'
 )
+ACTION_NOT_FOUND_HEADER = "x-nextjs-action-not-found"
 _FLIGHT_LINE_RE = re.compile(r"^(\d+):(.*)$")
 
 
@@ -313,10 +314,15 @@ class SternInsiderClient:
             ) as response:
                 body = await response.text()
                 status = response.status
+                action_missing = (
+                    status in (404, 409)
+                    or ACTION_NOT_FOUND_HEADER in response.headers
+                )
         except ClientError as err:
             raise SternInsiderApiError(f"Request failed: {err}") from err
 
-        if status >= 500 and not rediscovered:
+        # Stern answers 409 (Next.js itself uses 404) once a redeploy retires an ID.
+        if (status >= 500 or action_missing) and not rediscovered:
             _LOGGER.warning(
                 "Stern action %s failed with HTTP %s; rediscovering action IDs",
                 action_name,

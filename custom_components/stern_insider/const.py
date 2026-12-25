@@ -21,9 +21,9 @@ SHORT_LINK_HOSTS: Final = ("sternlb.com", "www.sternlb.com")
 
 # Next.js server-action IDs for the kiosk page. These can change when Stern
 # redeploys; the client rediscovers them from the page bundle on failure.
-ACTION_GET_LEADERBOARD: Final = "40d326eeff033897e585d72b50ca4b433955bfbc7a"
-ACTION_GET_SUITE_SCORES: Final = "40c00fd380f729592175237acf3c78bca55dad60a6"
-ACTION_GET_GAME_INFO: Final = "00ea7130389329ddeab24bf04308dcd43ea25b46ab"
+ACTION_GET_LEADERBOARD: Final = "4071fc2e24625ddf147c68a93bc909bae8e512d1d1"
+ACTION_GET_SUITE_SCORES: Final = "401a3fc1353cc434557c995e47c33de6a1a6e587db"
+ACTION_GET_GAME_INFO: Final = "0001db5d4a3fa99863ae9a942239fcb2d47853900a"
 
 ACTION_NAME_LEADERBOARD: Final = "getLeaderboard"
 ACTION_NAME_SUITE_SCORES: Final = "getLeaderboardSuiteScores"

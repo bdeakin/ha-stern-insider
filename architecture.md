@@ -42,7 +42,7 @@ Entities:
 
 ## Resilience
 
-Server-action IDs are hashed deployment artifacts. The client ships known IDs and, on HTTP 5xx or unparseable responses, scrapes the kiosk page JS bundles to rediscover `getLeaderboard`, `getLeaderboardSuiteScores`, and `getGameInfo`.
+Server-action IDs are hashed deployment artifacts. The client ships known IDs and, on HTTP 404, 409, 5xx or unparseable responses, scrapes the kiosk page JS bundles to rediscover `getLeaderboard`, `getLeaderboardSuiteScores`, and `getGameInfo`.
 
 ## Boundaries
 

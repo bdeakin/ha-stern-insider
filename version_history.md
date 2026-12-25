@@ -1,5 +1,10 @@
 # Version History
 
+## 1.0.1 — 2026-12-24
+
+- Rediscover action IDs when Stern answers HTTP 404 or 409, not only 5xx
+- Update the shipped action IDs
+
 ## 1.0.0 — 2026-07-14
 
 - Published repository to GitHub (`bdeakin/stern-insider-ha`) for HACS custom-repo installs
